@@ -1,0 +1,15 @@
+spring:
+  config:
+    import:
+    - optional:file:.env[.properties]
+  application:
+    name: auth
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+app:
+  security:
+    max-attempt: ${MAX_ATTEMPT}
+    lock-time: ${LOCK_TIME}
