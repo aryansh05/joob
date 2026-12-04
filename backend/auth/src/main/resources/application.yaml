@@ -8,8 +8,13 @@ spring:
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
-
+  jpa:
+    hibernate:
+      ddl-auto: update
+      
 app:
   security:
     max-attempt: ${MAX_ATTEMPT}
     lock-time: ${LOCK_TIME}
+  frontend:
+    url: ${NEXT_PUBLIC_URL}

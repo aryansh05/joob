@@ -1,28 +1,20 @@
 package com.github.aryansh05.joob.backend.auth.service;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import com.github.aryansh05.joob.backend.auth.config.AppProperties;
 import com.github.aryansh05.joob.backend.auth.entity.Attempts;
 import com.github.aryansh05.joob.backend.auth.repository.AttemptsRepository;
 
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 @Service 
 @Transactional 
+@RequiredArgsConstructor 
 public class AttemptsProtection {
-    private final int maxAttempt;
-    private final long lockTime;
     private final AttemptsRepository attemptsRepository;
-
-    public AttemptsProtection(
-        @Value ("${app.security.max-attempt}") int maxAttempt,
-        @Value ("${app.security.lock-time}") long lockTime,
-        AttemptsRepository attemptsRepository) {
-        this.maxAttempt = maxAttempt;
-        this.lockTime = lockTime;
-        this.attemptsRepository = attemptsRepository;
-    }
+    private final AppProperties appProperties;
 
     private Attempts getOrCreate(String email){
         Attempts userAttempts = attemptsRepository
@@ -47,6 +39,9 @@ public class AttemptsProtection {
     }
 
     public void loginFail(String email){
+        int maxAttempt = appProperties.security().maxAttempt();
+        long lockTime = appProperties.security().lockTime();
+
         Attempts userAttempts = getOrCreate(email);
         long currTime = System.currentTimeMillis();
         long lockedTime = userAttempts.getLockTime();
